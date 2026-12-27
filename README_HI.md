@@ -1,27 +1,30 @@
-# VB-G RAM-G Aadhaar Automation — Hybrid Dashboard V2
+# VB-G RAM-G Aadhaar Automation — Hybrid Dashboard V3
 
-## V2 में क्या नया है
-- Excel `.xlsx/.xls/.csv` ब्राउज़र में locally पढ़ी जाती है; सर्वर पर upload नहीं होती।
-- Job Card के आखिरी `/` के बाद वाला हिस्सा Family ID Search suffix के रूप में दिखता है: `/1112` → `1112`.
-- Status: `PENDING`, `VERIFIED`, `SAVED`, `ALREADY_SAVED`, `ALREADY_EXISTS`, `NOT_FOUND`, `INVALID_AADHAAR`, `MISMATCH`, `ERROR`, `SKIPPED`.
-- हर Portal Message अलग event के रूप में Local Storage में जुड़ता है; पुराना संदेश overwrite नहीं होता।
-- Aadhaar पहले किसी अन्य Job Card से जुड़ा हो तो पुराना Job Card नंबर अलग दर्ज किया जा सकता है।
-- `ALREADY_SAVED` चुनते समय Save Success का संदेश/पहले का प्रमाण होना चाहिए; केवल “Family ID not available” को Saved नहीं माना जाना चाहिए।
-- रिपोर्ट में Aadhaar masked रहता है; Current Status, All Portal Events और status-wise sheets export होती हैं।
-- Excel दोबारा upload करने पर Job Card + Applicant Name + Applicant No. से पुरानी स्थिति वापस जुड़ती है।
+## V3 बदलाव
+- Applicant No. अब सुरक्षित रिकॉर्ड मिलान के लिए आवश्यक है। Excel में कॉलम न होने पर रिकॉर्ड को exact-match योग्य नहीं माना जाएगा और Manual Review आवश्यक होगा।
+- पोर्टल पर दिख रहे Job Card + Applicant No. + Applicant Name तीनों का exact match होने पर ही Portal Log सक्रिय होगा।
+- हर नई Excel upload पर Confirm दोबारा करना होगा।
+- `SAVED` / `ALREADY_SAVED` दर्ज करने के लिए स्पष्ट Save Success संदेश अनिवार्य है।
+- Applicant No. रिपोर्ट और Event History में शामिल है।
+- Aadhaar नंबर केवल वर्तमान पेज की memory में रहता है; Local Storage, रिपोर्ट और GitHub में सेव नहीं होता। स्क्रीन/रिपोर्ट में केवल आखिरी चार अंक दिखते हैं।
+- Family ID Search suffix Job Card के आखिरी `/` के बाद से निकाला जाता है।
 
-## GitHub पर V2 अपडेट
-1. ZIP को कंप्यूटर में Extract करें।
-2. GitHub repository `VBGRAMG-Aadhaar-Automation` खोलें।
-3. `Add file` → `Upload files` चुनें।
-4. V2 के `index.html`, `README_HI.md`, `.nojekyll` और पूरा `assets` folder upload करें। पुराने समान नाम वाले files replace होंगे।
-5. `Commit changes` करें। GitHub Pages अपने-आप redeploy होगा।
+## उपयोग
+1. GitHub Pages या स्थानीय कंप्यूटर पर Dashboard खोलें।
+2. Excel upload करें और पंचायत/गाँव/कुल रिकॉर्ड जाँचें।
+3. `सूची Confirm करें` दबाएँ।
+4. पोर्टल पर एक Family ID Search करें।
+5. Dashboard में मजदूर चुनें और पोर्टल का पूरा Job Card, Applicant No. और Applicant Name भरें।
+6. `तीनों विवरण मिलाएँ` दबाएँ। Mismatch होने पर आगे न बढ़ें; Manual Review करें।
+7. पोर्टल पर अधिकृत ऑपरेटर द्वारा की गई कार्रवाई के बाद वास्तविक संदेश और स्थिति Log करें।
+8. रिपोर्ट डाउनलोड करें।
 
-## सुरक्षा और सीमाएँ
-- असली Aadhaar वाली Excel कभी GitHub पर upload/commit न करें।
-- Aadhaar नंबर रिपोर्ट में masked है और Local Storage में भी सेव नहीं किया जाता।
-- Local Storage सुरक्षित vault नहीं है; निजी कंप्यूटर/ब्राउज़र ही उपयोग करें।
-- GitHub Pages static hosting है। यह V2 सरकारी पोर्टल पर Aadhaar भरना, UIDAI Verify या Save अपने-आप नहीं करता।
-- Verify और अंतिम Save अधिकृत ऑपरेटर द्वारा जाँचकर ही किया जाए।
-- Portal Messages को Dashboard में ऑपरेटर manually दर्ज करेगा।
+## महत्वपूर्ण सुरक्षा सीमा
+- यह GitHub Pages / browser dashboard है। यह सरकारी पोर्टल पर Aadhaar auto-fill, UIDAI Verify या Save नहीं करता।
+- Aadhaar Verify और अंतिम Save अधिकृत ऑपरेटर की निगरानी में ही करें।
+- असली Aadhaar वाली Excel कभी GitHub repository में commit/upload न करें।
+- Local Storage सुरक्षित vault नहीं है। निजी कंप्यूटर/ब्राउज़र पर उपयोग करें।
 - SheetJS CDN के लिए इंटरनेट आवश्यक है।
+
+## GitHub पर अपडेट
+Repository में `index.html`, `README_HI.md`, `.nojekyll` और पूरा `assets` folder upload/replace करें। `.nojekyll` खाली फाइल हो सकती है। Commit के बाद GitHub Pages deploy होने दें।

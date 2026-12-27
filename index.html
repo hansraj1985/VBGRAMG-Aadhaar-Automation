@@ -7,14 +7,14 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
-<header><small>LOCAL-FIRST · V3</small><h1>VB-G RAM-G Aadhaar Automation</h1><p>Excel सूची · सटीक रिकॉर्ड मिलान · Progress & Portal Log</p></header>
+<header><small>LOCAL-FIRST · V3.1</small><h1>VB-G RAM-G Aadhaar Automation</h1><p>Excel सूची · सटीक रिकॉर्ड मिलान · Progress & Portal Log</p></header>
 <main>
 <aside><b>गोपनीयता:</b> Excel इसी ब्राउज़र में पढ़ी जाती है। Aadhaar नंबर Local Storage, रिपोर्ट या GitHub पर सेव नहीं होता; स्क्रीन पर केवल masked नंबर दिखता है। असली Aadhaar वाली Excel GitHub पर कभी अपलोड न करें। यह टूल पोर्टल पर Aadhaar नहीं भरता, UIDAI Verify या Save नहीं करता। ये कार्य अधिकृत ऑपरेटर की निगरानी में होंगे।</aside>
 <section><h2>1. Excel सूची अपलोड करें</h2><p>आवश्यक कॉलम: NO, GRAM PANCHAYAT, VILLAGE, JOB CARD, Applicant Name, Aadhaar Number. Applicant No. न हो तो रिकॉर्ड मिलान से पहले Manual Review होगा।</p><input id="file" type="file" accept=".xlsx,.xls,.csv"><button id="clear" disabled>सूची हटाएँ</button><p id="fileName">फाइल नहीं चुनी गई</p><div id="summary">Excel अपलोड करें।</div></section>
 <section class="stats"><div>कुल मजदूर<strong id="total">0</strong></div><div>Pending<strong id="pending">0</strong></div><div>Saved<strong id="saved">0</strong></div><div>समस्या / Review<strong id="issues">0</strong></div></section>
 <section><h2>2. सूची की पुष्टि</h2><p>Confirm करने से पहले कुल संख्या, पंचायत और गाँव जाँचें। यह Aadhaar Verify या पोर्टल Save की पुष्टि नहीं है।</p><button id="confirm" disabled>सूची Confirm करें</button> <span id="confirmState" class="muted"></span></section>
 <section><h2>3. मजदूर सूची</h2><input id="search" placeholder="नाम / Job Card / Family ID suffix खोजें" disabled><div class="table"><table><thead><tr><th>NO</th><th>पंचायत</th><th>गाँव</th><th>Job Card</th><th>Family ID</th><th>Applicant No.</th><th>नाम</th><th>Aadhaar</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="9">सूची उपलब्ध नहीं</td></tr></tbody></table></div></section>
-<section><h2>4. पोर्टल रिकॉर्ड का मिलान</h2><p>पोर्टल पर Family ID Search के बाद दिख रहे Job Card, Applicant No. और Applicant Name यहाँ भरें। तीनों का सटीक मिलान होने पर ही उस मजदूर के लिए Log दर्ज कर सकेंगे।</p>
+<section id="record-match" style="border:3px solid #1769aa;background:#f2f8ff"><h2>4. सबसे जरूरी चरण: पोर्टल रिकॉर्ड का मिलान (पहले यह पूरा करें)</h2><p>पोर्टल पर Family ID Search के बाद दिख रहे Job Card, Applicant No. और Applicant Name यहाँ भरें। तीनों का सटीक मिलान होने पर ही उस मजदूर के लिए Log दर्ज कर सकेंगे।</p>
 <div class="form">
 <label>Excel मजदूर<select id="worker" disabled><option value="">मजदूर चुनें</option></select></label>
 <label>पोर्टल Job Card<input id="portalJob" placeholder="पूरा Job Card No."></label>
@@ -23,7 +23,7 @@
 </div>
 <button id="match" disabled>तीनों विवरण मिलाएँ</button> <span id="matchState" class="muted">पहले Excel सूची Confirm करें।</span>
 </section>
-<section><h2>5. Portal Result Log</h2><p>मिलान सफल होने के बाद पोर्टल का वास्तविक संदेश और स्थिति दर्ज करें। Aadhaar नंबर यहाँ न लिखें।</p>
+<section id="portal-log"><h2>5. Portal Result Log (मिलान सफल होने के बाद ही)</h2><p>पहले ऊपर के चरण में Excel मजदूर चुनें और पोर्टल के Job Card + Applicant No. + Applicant Name भरकर तीनों विवरण मिलाएँ। मिलान सफल हुए बिना Log बटन बंद रहेगा। Aadhaar नंबर यहाँ न लिखें।</p>
 <div class="form">
 <label>स्थिति<select id="status" disabled>
 <option value="PENDING">PENDING</option><option value="VERIFIED">VERIFIED</option><option value="SAVED">SAVED</option><option value="ALREADY_SAVED">ALREADY_SAVED</option><option value="ALREADY_EXISTS">ALREADY_EXISTS</option><option value="NOT_FOUND">NOT_FOUND</option><option value="INVALID_AADHAAR">INVALID_AADHAAR</option><option value="MISMATCH">MISMATCH</option><option value="ERROR">ERROR</option><option value="SKIPPED">SKIPPED</option><option value="MANUAL_REVIEW">MANUAL_REVIEW</option>
@@ -35,6 +35,6 @@
 <div id="historyBox" class="history hidden"></div><p>Progress इसी ब्राउज़र के Local Storage में रहेगी। Aadhaar नंबर सेव नहीं होता। निजी कंप्यूटर/ब्राउज़र का उपयोग करें; साझा कंप्यूटर पर उपयोग के बाद ब्राउज़र डेटा साफ करें।</p>
 </section>
 <section><h2>6. Official Portal</h2><a target="_blank" rel="noopener" href="https://vbgramgde1.dord.gov.in/vbgramg/ProgOfficer/PoIndexFrame2.aspx?Block_Code=3302001">VB-G RAM-G Portal खोलें ↗</a></section>
-<footer>V3 · Local-first tracker · Operator-supervised Aadhaar verification and save</footer>
+<footer>V3.1 · Local-first tracker · Operator-supervised Aadhaar verification and save</footer>
 </main><script src="assets/app.js"></script>
 </body></html>

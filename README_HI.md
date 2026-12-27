@@ -1,6 +1,10 @@
 # VB-G RAM-G Aadhaar Automation — Hybrid Dashboard V3
 
-## V3 बदलाव
+## V3.1 बदलाव
+- Matching Section को स्पष्ट नीले बॉर्डर और अलग क्रमांक के साथ Portal Result Log से पहले रखा गया है।
+- Portal Result Log में स्पष्ट निर्देश जोड़े गए हैं; तीनों विवरणों का exact match सफल होने तक Log controls disabled रहते हैं।
+
+V3 बदलाव
 - Applicant No. अब सुरक्षित रिकॉर्ड मिलान के लिए आवश्यक है। Excel में कॉलम न होने पर रिकॉर्ड को exact-match योग्य नहीं माना जाएगा और Manual Review आवश्यक होगा।
 - पोर्टल पर दिख रहे Job Card + Applicant No. + Applicant Name तीनों का exact match होने पर ही Portal Log सक्रिय होगा।
 - हर नई Excel upload पर Confirm दोबारा करना होगा।
